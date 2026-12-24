@@ -1,0 +1,19 @@
+# Fedora forensic package - example patterns
+# Copy to .redaction-patterns.local and edit the copy. NEVER commit the copy.
+# One PowerShell regular expression per line. Lines starting with '#' are ignored.
+# Leading and trailing whitespace is ignored.
+#
+# These are PLACEHOLDERS. Replace with actual values for this incident.
+# A literal backslash must be written as \\ so it is a valid regular expression.
+
+# Session-panel timestamps, if the raw transcript is ever published
+^<session-time>$
+
+# Personal account identifiers
+^<HOST>$
+^<user>$
+^<wsl-user>$
+
+# Raw transcript filename patterns
+^<source-transcript>.*\.txt$
+^<pasted-content>.*\.txt$

@@ -1,0 +1,27 @@
+name: redaction-check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  redaction:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (pinned)
+        with:
+          persist-credentials: false
+
+      - name: Run redaction check (generic detectors only; CI has no local pattern file)
+        shell: pwsh
+        run: |
+          pwsh ./scripts/check-redaction.ps1 -Root .
+
+      - name: Verify package integrity
+        shell: pwsh
+        run: |
+          pwsh ./scripts/verify-package.ps1 -Root .

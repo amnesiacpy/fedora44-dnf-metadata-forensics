@@ -1,0 +1,24 @@
+# local-only
+.redaction-patterns.local
+.redaction-patterns.local.*
+*.bak
+
+# never commit
+*.kdbx
+*.ics
+*.wsl
+*.exe
+*.msi
+*.iso
+*.pem
+*.key
+*.env
+
+# raw log dumps with IPs
+*source-transcript*.txt
+*pasted-content*.txt
+*.raw.log
+*.raw.dnf.log
+
+# direct-test artefact
+repomd.xml
